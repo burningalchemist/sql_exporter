@@ -1,4 +1,4 @@
-name: Build and Publish artifacts
+name: Regular release
 
 on:
   workflow_dispatch:

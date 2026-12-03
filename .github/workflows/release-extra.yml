@@ -1,10 +1,7 @@
-name: Build and Publish images with extra drivers
+name: Release with all drivers
 
 on:
   workflow_dispatch:
-  push:
-    tags:
-      - "*.*.*"
 
 jobs:
   docker:
@@ -19,10 +16,8 @@ jobs:
         id: promu-go-version
         run: printf "version=%s" "$(yq '.go.version' .promu.yml)" >> $GITHUB_OUTPUT
 
-      - name: Prepare the 'extra' set of drivers
-        run: |
-          make drivers-extra
-          go mod tidy
+      - name: Prepare the 'all' set of drivers
+        run: make drivers-all
 
       - name: Set up QEMU
         uses: docker/setup-qemu-action@v4
@@ -41,6 +36,9 @@ jobs:
         uses: docker/metadata-action@v6
         with:
           images: burningalchemist/sql_exporter
+          # We preserve `:latest` tag for the slim(default) build
+          flavor: |
+            latest=false
           tags: |
             type=semver,pattern={{version}}-extra
             type=semver,pattern={{major}}.{{minor}}-extra
