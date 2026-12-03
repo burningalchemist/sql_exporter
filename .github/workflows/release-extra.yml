@@ -1,0 +1,57 @@
+name: Release with all drivers
+
+on:
+  workflow_dispatch:
+
+jobs:
+  docker:
+    name: Push Docker image to Docker Hub
+    runs-on: ubuntu-latest
+    needs: build
+    steps:
+      - name: Check out the repo
+        uses: actions/checkout@v4
+
+      - name: Get Go version from the '.promu.yml' config
+        id: promu-go-version
+        run: printf "version=%s" "$(yq '.go.version' .promu.yml)" >> $GITHUB_OUTPUT
+
+      - name: Prepare the 'all' set of drivers
+        run: make drivers-all
+
+      - name: Set up QEMU
+        uses: docker/setup-qemu-action@v4
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v4
+
+      - name: Log in to Docker Hub
+        uses: docker/login-action@v4
+        with:
+          username: ${{ secrets.DOCKER_USERNAME }}
+          password: ${{ secrets.DOCKER_TOKEN }}
+
+      - name: Extract metadata (tags, labels) for Docker
+        id: meta
+        uses: docker/metadata-action@v6
+        with:
+          images: burningalchemist/sql_exporter
+          # We preserve `:latest` tag for the slim(default) build
+          flavor: |
+            latest=false
+          tags: |
+            type=semver,pattern={{version}}-extra
+            type=semver,pattern={{major}}.{{minor}}-extra
+
+      - name: Build and push Docker image
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: Dockerfile.multi-arch
+          push: true
+          tags: ${{ steps.meta.outputs.tags }}
+          labels: ${{ steps.meta.outputs.labels }}
+          platforms: linux/amd64,linux/arm64
+          provenance: false
+          build-args: |
+            GOVERSION=${{ steps.promu-go-version.outputs.version }}
