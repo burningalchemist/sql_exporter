@@ -45,9 +45,10 @@ jobs:
           # We preserve `:latest` tag for the slim(default) build
           flavor: |
             latest=false
+            suffix=-extra
           tags: |
-            type=semver,pattern={{version}}-extra
-            type=semver,pattern={{major}}.{{minor}}-extra
+            type=semver,pattern={{version}},value=${{ inputs.tag }}
+            type=semver,pattern={{major}}.{{minor}},value=${{ inputs.tag }}
 
       - name: Build and push Docker image
         uses: docker/build-push-action@v6
