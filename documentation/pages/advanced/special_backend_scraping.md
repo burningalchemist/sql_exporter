@@ -9,8 +9,8 @@ we need to make some adjustments to the configuration:
 - add `no_prepared_statement: true` to the metric or query configuration as PgBouncer doesn't support the extended query
   protocol;
 
-For libpq (postgres) driver we only need to set `no_prepared_statement: true` parameter. For pgx driver, we also need
-to add `default_query_exec_mode=simple_protocol` parameter to the DSN (for v5).
+For pgx (default from `v0.25.0`) driver, we also need to add `default_query_exec_mode=simple_protocol` parameter to the DSN
+(for v5).
 
 Below is an example of a metric configuration for PgBouncer:
 
@@ -19,7 +19,7 @@ metrics:
   - metric_name: max_connections
     no_prepared_statement: true
     type: gauge
-    help: 'Maximum number of allowed server connections for the database.'
+    help: "Maximum number of allowed server connections for the database."
     values: [max_connections]
     key_labels:
       - name

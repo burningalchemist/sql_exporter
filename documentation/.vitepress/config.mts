@@ -57,6 +57,7 @@ export default defineConfig({
                     text: 'Advanced',
                     items: [
                         { text: 'Custom drivers', link: 'pages/advanced/custom_drivers' },
+                        { text: 'Build for linux/armv7', link: 'pages/advanced/linux_build_armv7' },
                         { text: 'Run as a Windows service', link: 'pages/advanced/windows_svc' },
                         { text: 'TLS and Basic Authentication', link: 'pages/advanced/tls_basicauth' },
                         { text: 'Rate Limiting', link: 'pages/advanced/rate_limiter' },
