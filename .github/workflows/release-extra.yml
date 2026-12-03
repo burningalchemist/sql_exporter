@@ -2,6 +2,11 @@ name: Release with all drivers
 
 on:
   workflow_dispatch:
+    inputs:
+        tag:
+          description: 'Git tag to build or deploy (e.g., v1.2.0)'
+          required: true
+          type: string
 
 jobs:
   docker:
@@ -10,6 +15,8 @@ jobs:
     steps:
       - name: Check out the repo
         uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.tag }}
 
       - name: Get Go version from the '.promu.yml' config
         id: promu-go-version
