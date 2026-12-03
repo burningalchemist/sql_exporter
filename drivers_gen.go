@@ -23,9 +23,9 @@ var driverList = map[string][]string{
 	},
 	"extra": {
 		"github.com/ClickHouse/clickhouse-go/v2",
-		"github.com/sijms/go-ora/v3",
 	},
-	"commercial": {
+	"enterprise": {
+		"github.com/sijms/go-ora/v3",
 		"github.com/snowflakedb/gosnowflake/v2",
 		"github.com/vertica/vertica-sql-go",
 	},
@@ -62,13 +62,20 @@ func main() {
 	key := args[0]
 	var enabledDrivers []string
 
-	if key == "all" {
+	switch key {
+	case "all":
+		for k, list := range driverList {
+			if k == "minimal" || k == "extra" || k == "enterprise" {
+				enabledDrivers = append(enabledDrivers, list...)
+			}
+		}
+	case "extra":
 		for k, list := range driverList {
 			if k == "minimal" || k == "extra" {
 				enabledDrivers = append(enabledDrivers, list...)
 			}
 		}
-	} else {
+	default:
 		list, ok := driverList[key]
 		if !ok {
 			fmt.Printf("Nonexistent key '%s'. Do nothing.\n", key)
