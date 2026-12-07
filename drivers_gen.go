@@ -23,6 +23,7 @@ var driverList = map[string][]string{
 	},
 	"extra": {
 		"github.com/ClickHouse/clickhouse-go/v2",
+		"github.com/microsoft/go-mssqldb/integratedauth/krb5",
 	},
 	"enterprise": {
 		"github.com/sijms/go-ora/v3",
