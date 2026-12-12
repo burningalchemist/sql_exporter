@@ -58,7 +58,7 @@ func Wrapf(context string, err error, format string, a ...any) WithContext {
 	if w, ok := err.(WithContext); ok {
 		return &withContext{w.Context(), fmt.Errorf("%s: %w", prefix, w.RawError())}
 	}
-	return &withContext{context, err}
+	return &withContext{context, fmt.Errorf("%s: %w", prefix, err)}
 }
 
 // Error implements error.
