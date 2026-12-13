@@ -4,6 +4,7 @@ import (
 	"context"
 	"database/sql"
 	"database/sql/driver"
+	stderrors "errors"
 	"fmt"
 	"log/slog"
 	"sort"
@@ -203,7 +204,7 @@ func (t *target) ping(ctx context.Context) errors.WithContext {
 		conn, err := OpenConnection(ctx, t.logContext, t.dsn, t.globalConfig.MaxConns,
 			t.globalConfig.MaxIdleConns, t.globalConfig.MaxConnLifetime)
 		if err != nil {
-			if err != ctx.Err() {
+			if !stderrors.Is(err, ctx.Err()) {
 				return errors.Wrap(t.logContext, err)
 			}
 			// if err == ctx.Err() fall through
@@ -213,7 +214,7 @@ func (t *target) ping(ctx context.Context) errors.WithContext {
 			if *t.enablePing {
 				var err error
 				for i := 0; i <= t.globalConfig.MaxConns; i++ {
-					if err = PingDB(ctx, t.conn); err != driver.ErrBadConn {
+					if err = PingDB(ctx, t.conn); !stderrors.Is(err, driver.ErrBadConn) {
 						break
 					}
 				}
@@ -236,7 +237,7 @@ func (t *target) ping(ctx context.Context) errors.WithContext {
 			// Ping up to max_connections + 1 times as long as the returned error is driver.ErrBadConn, to purge the connection
 			// pool of bad connections. This might happen if the previous scrape timed out and in-flight queries got canceled.
 			for i := 0; i <= t.globalConfig.MaxConns; i++ {
-				if err = PingDB(ctx, t.conn); err != driver.ErrBadConn {
+				if err = PingDB(ctx, t.conn); !stderrors.Is(err, driver.ErrBadConn) {
 					break
 				}
 			}

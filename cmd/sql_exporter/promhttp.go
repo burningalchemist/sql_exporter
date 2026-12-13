@@ -49,16 +49,15 @@ func ExporterHandlerFor(exporter sql_exporter.Exporter, registry prometheus.Gath
 		gatherer := prometheus.Gatherers{exp, registry}
 		mfs, err := gatherer.Gather()
 		if err != nil {
-			switch t := err.(type) {
-			case prometheus.MultiError:
-				for _, err := range t {
+			if multiErr, ok := errors.AsType[prometheus.MultiError](err); ok {
+				for _, err := range multiErr {
 					if errors.Is(err, context.DeadlineExceeded) {
 						slog.Error("Timeout while collecting metrics", "error", err)
 					} else {
 						slog.Error("Error gathering metrics", "error", err)
 					}
 				}
-			default:
+			} else {
 				slog.Error("Error gathering metrics", "error", err)
 			}
 			if len(mfs) == 0 {
