@@ -55,7 +55,8 @@ func NewMetricFamily(logContext string, mc *config.MetricConfig, constLabels []*
 	}
 
 	// Create a copy of original slice to avoid modifying constLabels
-	sortedLabels := append(constLabels[:0:0], constLabels...)
+	sortedLabels := make([]*dto.LabelPair, 0, len(constLabels)+len(mc.StaticLabels))
+	sortedLabels = append(sortedLabels, constLabels...)
 
 	for k, v := range mc.StaticLabels {
 		sortedLabels = append(sortedLabels, &dto.LabelPair{
