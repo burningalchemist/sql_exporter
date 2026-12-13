@@ -86,7 +86,7 @@ func pageTemplate(name string) *template.Template {
 
 // HomeHandlerFunc is the HTTP handler for the home page (`/`).
 func HomeHandlerFunc(metricsPath string) func(http.ResponseWriter, *http.Request) {
-	return func(w http.ResponseWriter, r *http.Request) {
+	return func(w http.ResponseWriter, _ *http.Request) {
 		_ = homeTemplate.Execute(w, &tdata{
 			MetricsPath: metricsPath,
 			DocsURL:     docsURL,
@@ -114,7 +114,7 @@ func ConfigHandlerFunc(metricsPath string, exporter sql_exporter.Exporter) func(
 
 // HandleError is an error handler that other handlers defer to in case of error. It is important to not have written
 // anything to w before calling HandleError(), or the 500 status code won't be set (and the content might be mixed up).
-func HandleError(err error, metricsPath string, w http.ResponseWriter, r *http.Request) {
+func HandleError(err error, metricsPath string, w http.ResponseWriter, _ *http.Request) {
 	w.WriteHeader(http.StatusInternalServerError)
 	_ = errorTemplate.Execute(w, &tdata{
 		MetricsPath: metricsPath,

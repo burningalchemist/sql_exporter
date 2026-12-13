@@ -71,7 +71,7 @@ func ExporterHandlerFor(exporter sql_exporter.Exporter, registry prometheus.Gath
 		// Filter the scrape_errors_total metric family to only include metrics for the jobs in the jobFilters list.
 		mfs = exp.FilterScrapeErrorsTotal(mfs)
 
-		contentType := expfmt.Negotiate(req.Header)
+		contentType := expfmt.NegotiateAccept(req.Header, expfmt.DefaultAcceptedFormats()...)
 		buf := getBuf()
 		defer giveBuf(buf)
 		writer, encoding := decorateWriter(req, buf)

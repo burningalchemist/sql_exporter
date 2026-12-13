@@ -74,13 +74,13 @@ func TestQueryMetricsDistinguishCollectors(t *testing.T) {
 	metrics := make([]*dto.Metric, 0, 2)
 	for _, collectorName := range []string{"a", "b"} {
 		var cc config.CollectorConfig
-		if err := yaml.Unmarshal([]byte(fmt.Sprintf(`
+		if err := yaml.Unmarshal(fmt.Appendf(nil, `
 collector_name: %s
 metrics:
 - {metric_name: %s_metric, type: gauge, help: h, values: [v], query_ref: q}
 queries:
 - {query_name: q, query: SELECT 1 AS v}
-`, collectorName, collectorName)), &cc); err != nil {
+`, collectorName, collectorName), &cc); err != nil {
 			t.Fatalf("unmarshal collector %s: %v", collectorName, err)
 		}
 		c, err := NewCollector("", &cc, nil, true)

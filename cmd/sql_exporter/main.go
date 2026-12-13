@@ -123,7 +123,7 @@ func main() {
 	}
 
 	// Setup and start webserver.
-	http.HandleFunc("/healthz", func(w http.ResponseWriter, r *http.Request) { http.Error(w, "OK", http.StatusOK) })
+	http.HandleFunc("/healthz", func(w http.ResponseWriter, _ *http.Request) { http.Error(w, "OK", http.StatusOK) })
 	http.HandleFunc("/", HomeHandlerFunc(*metricsPath))
 	http.HandleFunc("/config", ConfigHandlerFunc(*metricsPath, exporter))
 	http.Handle(*metricsPath, metricsHandler)
@@ -138,7 +138,7 @@ func main() {
 	server := &http.Server{Addr: *listenAddress, ReadHeaderTimeout: httpReadHeaderTimeout}
 	if err := web.ListenAndServe(server, &web.FlagConfig{
 		WebListenAddresses: &([]string{*listenAddress}),
-		WebConfigFile:      webConfigFile, WebSystemdSocket: OfBool(false),
+		WebConfigFile:      webConfigFile, WebSystemdSocket: new(false),
 	}, logConfig.logger); err != nil {
 		slog.Error("Error starting web server", "error", err)
 		os.Exit(1)
@@ -148,7 +148,7 @@ func main() {
 
 // reloadHandler returns a handler that reloads collector and target data.
 func reloadHandler(e sql_exporter.Exporter, configFile string) http.HandlerFunc {
-	return func(w http.ResponseWriter, r *http.Request) {
+	return func(w http.ResponseWriter, _ *http.Request) {
 		if err := sql_exporter.Reload(e, &configFile); err != nil {
 			slog.Error("Error reloading collector and target data", "error", err)
 			http.Error(w, err.Error(), http.StatusInternalServerError)

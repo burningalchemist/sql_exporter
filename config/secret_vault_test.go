@@ -16,7 +16,7 @@ import (
 // mimicking Vault's /v1/<mount>/data/<path> shape.
 func newVaultTestServer(t *testing.T, data map[string]any) *httptest.Server {
 	t.Helper()
-	return httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+	return httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, _ *http.Request) {
 		w.Header().Set("Content-Type", "application/json")
 		resp := map[string]any{
 			"data": map[string]any{
@@ -33,7 +33,7 @@ func newVaultTestServer(t *testing.T, data map[string]any) *httptest.Server {
 // newVaultTestServerV1 mimics a KV v1 response shape (no nested "data").
 func newVaultTestServerV1(t *testing.T, data map[string]any) *httptest.Server {
 	t.Helper()
-	return httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+	return httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, _ *http.Request) {
 		w.Header().Set("Content-Type", "application/json")
 		resp := map[string]any{
 			"data": data,
@@ -137,7 +137,7 @@ func TestVaultProvider_GetDSN_NonStringValue_Errors(t *testing.T) {
 // TestVaultProvider_GetDSN_SecretFetchError tests that the vaultProvider returns an error when the secret cannot be
 // fetched.
 func TestVaultProvider_GetDSN_SecretFetchError(t *testing.T) {
-	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, _ *http.Request) {
 		w.WriteHeader(http.StatusNotFound)
 	}))
 	defer srv.Close()

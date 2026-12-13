@@ -277,7 +277,7 @@ collectors:
 func TestMinIntervalDoesNotCacheQueryError(t *testing.T) {
 	data := t.TempDir()
 	cfg := filepath.Join(t.TempDir(), "sql_exporter.yml")
-	err := os.WriteFile(cfg, []byte(fmt.Sprintf(`
+	err := os.WriteFile(cfg, fmt.Appendf(nil, `
 target:
   data_source_name: "csvq:%s"
   collectors: [c]
@@ -290,7 +290,7 @@ collectors:
     help: h
     values: [v]
     query: SELECT v FROM t
-`, data)), 0o644)
+`, data), 0o644)
 	if err != nil {
 		t.Fatalf("write config: %v", err)
 	}

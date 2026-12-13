@@ -263,11 +263,6 @@ func boolToFloat64(value bool) float64 {
 	return 0.0
 }
 
-// OfBool returns bool address.
-func OfBool(i bool) *bool {
-	return &i
-}
-
 func (t *target) JobGroup() string {
 	return t.jobGroup
 }
