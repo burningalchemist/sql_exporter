@@ -39,7 +39,7 @@ func Wrap(context string, err error) WithContext {
 	if err == nil {
 		return nil
 	}
-	if w, ok := err.(WithContext); ok {
+	if w, ok := err.(WithContext); ok { //nolint:errorlint // preserve outer wrapped error messages
 		return w
 	}
 	return &withContext{context, err}
@@ -56,7 +56,7 @@ func Wrapf(context string, err error, format string, a ...any) WithContext {
 	if len(a) > 0 {
 		prefix = fmt.Sprintf(format, a...)
 	}
-	if w, ok := err.(WithContext); ok {
+	if w, ok := err.(WithContext); ok { //nolint:errorlint // preserve outer wrapped error messages
 		return &withContext{w.Context(), fmt.Errorf("%s: %w", prefix, w.RawError())}
 	}
 	return &withContext{context, fmt.Errorf("%s: %w", prefix, err)}

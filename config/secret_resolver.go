@@ -41,7 +41,7 @@ func secretCacheKey(u *url.URL) string {
 func (r *secretResolver) resolve(ctx context.Context, value string) (string, error) {
 	u, err := url.Parse(value)
 	if err != nil {
-		return value, nil
+		return value, nil //nolint:nilerr // not a valid URL, treat as a plain DSN
 	}
 
 	provider, ok := secretProviders[u.Scheme]
