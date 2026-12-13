@@ -54,7 +54,7 @@ func TestExporterHandlerJobFilters(t *testing.T) {
 		wg.Go(func() {
 			for range 10 {
 				rec := httptest.NewRecorder()
-				handler.ServeHTTP(rec, httptest.NewRequest(http.MethodGet, "/metrics?jobs[]="+job, nil))
+				handler.ServeHTTP(rec, httptest.NewRequestWithContext(t.Context(), http.MethodGet, "/metrics?jobs[]="+job, nil))
 				body := rec.Body.String()
 				if !strings.Contains(body, `job="`+job+`"`) || strings.Contains(body, `job="`+other+`"`) {
 					t.Errorf("jobs[]=%s: got metrics of the wrong job:\n%s", job, body)
@@ -81,7 +81,7 @@ func TestContextForDuringReload(t *testing.T) {
 	stop := make(chan struct{})
 	var wg sync.WaitGroup
 	wg.Go(func() {
-		req := httptest.NewRequest(http.MethodGet, "/metrics", nil)
+		req := httptest.NewRequestWithContext(t.Context(), http.MethodGet, "/metrics", nil)
 		req.Header.Set(scrapeTimeoutHeader, "10")
 		for {
 			select {

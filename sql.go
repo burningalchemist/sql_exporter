@@ -21,7 +21,7 @@ func OpenConnection(ctx context.Context, logContext, dsn string, maxConns, maxId
 		url  *dburl.URL
 		conn *sql.DB
 		err  error
-		ch   = make(chan error)
+		ch   = make(chan struct{}) // channel to signal when the connection is opened
 	)
 
 	url, err = safeParse(dsn)

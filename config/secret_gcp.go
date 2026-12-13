@@ -18,7 +18,7 @@ func (p gcpSecretManagerProvider) getDSN(ctx context.Context, ref *url.URL) (str
 	if err != nil {
 		return "", fmt.Errorf("unable to create GCP Secret Manager client: %w", err)
 	}
-	defer client.Close()
+	defer func() { _ = client.Close() }()
 
 	// Reconstruct the full resource name from host+path and append /versions/latest.
 	secretName := ref.Host + ref.Path + "/versions/latest"

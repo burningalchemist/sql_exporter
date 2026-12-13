@@ -19,6 +19,7 @@ import (
 )
 
 var (
+	// SvcRegistry is a Prometheus registry for the exporter itself, used to register internal metrics like scrape_errors_total.
 	SvcRegistry        = prometheus.NewRegistry()
 	svcMetricLabels    = []string{"job", "target", "collector", "query"}
 	scrapeErrorsMetric *prometheus.CounterVec
@@ -332,8 +333,7 @@ func registerScrapeErrorMetric(registry prometheus.Registerer) (*prometheus.Coun
 	}, svcMetricLabels)
 
 	if err := registry.Register(scrapeErrors); err != nil {
-		var alreadyRegisteredErr prometheus.AlreadyRegisteredError
-		if errors.As(err, &alreadyRegisteredErr) {
+		if alreadyRegisteredErr, ok := errors.AsType[prometheus.AlreadyRegisteredError](err); ok {
 			slog.Debug("scrape_errors_total metric already registered, using existing metric")
 			return alreadyRegisteredErr.ExistingCollector.(*prometheus.CounterVec), nil
 		}

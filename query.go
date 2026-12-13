@@ -176,7 +176,7 @@ func (q *Query) run(ctx context.Context, conn *sql.DB) (*sql.Rows, errors.WithCo
 	}
 
 	if q.config.NoPreparedStatement {
-		rows, err := conn.QueryContext(ctx, q.config.Query)
+		rows, err := conn.QueryContext(ctx, q.config.Query) //nolint:sqlclosecheck // caller closes rows
 		return rows, errors.Wrap(q.logContext, err)
 	}
 
@@ -188,7 +188,7 @@ func (q *Query) run(ctx context.Context, conn *sql.DB) (*sql.Rows, errors.WithCo
 		q.conn = conn
 		q.stmt = stmt
 	}
-	rows, err := q.stmt.QueryContext(ctx)
+	rows, err := q.stmt.QueryContext(ctx) //nolint:sqlclosecheck // caller closes rows
 	return rows, errors.Wrap(q.logContext, err)
 }
 

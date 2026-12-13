@@ -47,8 +47,3 @@ type LogFunc func(args ...any)
 func (log LogFunc) Println(args ...any) {
 	log(args)
 }
-
-// OfBool returns bool address.
-func OfBool(i bool) *bool {
-	return &i
-}

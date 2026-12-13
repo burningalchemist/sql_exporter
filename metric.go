@@ -55,7 +55,8 @@ func NewMetricFamily(logContext string, mc *config.MetricConfig, constLabels []*
 	}
 
 	// Create a copy of original slice to avoid modifying constLabels
-	sortedLabels := append(constLabels[:0:0], constLabels...)
+	sortedLabels := make([]*dto.LabelPair, 0, len(constLabels)+len(mc.StaticLabels))
+	sortedLabels = append(sortedLabels, constLabels...)
 
 	for k, v := range mc.StaticLabels {
 		sortedLabels = append(sortedLabels, &dto.LabelPair{
@@ -306,6 +307,7 @@ func (m timestampedMetric) Write(pb *dto.Metric) errors.WithContext {
 	return e
 }
 
+// NewMetricWithTimestamp returns a metric with the given timestamp. The timestamp is in milliseconds since epoch.
 func NewMetricWithTimestamp(t time.Time, m Metric) Metric {
 	return timestampedMetric{Metric: m, t: t}
 }
