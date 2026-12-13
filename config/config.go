@@ -31,10 +31,14 @@ const (
 const secretResolutionTimeout = 30 * time.Second
 
 var (
-	EnablePing        bool
+	// EnablePing is a global flag that can be set to enable pinging the database before executing queries.
+	EnablePing bool
+	// IgnoreMissingVals is a global flag that can be set to ignore missing values in the configuration.
 	IgnoreMissingVals bool
-	DsnOverride       string
-	TargetLabel       string
+	// DsnOverride is a global flag that can be set to override the DSN in the configuration.
+	DsnOverride string
+	// TargetLabel is a global flag that can be set to override the target label in the configuration.
+	TargetLabel string
 )
 
 // Load attempts to parse the given config file and return a Config object.

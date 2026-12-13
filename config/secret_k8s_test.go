@@ -12,13 +12,6 @@ import (
 	"k8s.io/client-go/kubernetes/fake"
 )
 
-// newTestK8sProvider builds a k8sSecretProvider via a fake clientset, bypassing getK8sProvider in-cluster setup
-func newTestK8sProvider(namespace string, objects ...*corev1.Secret) k8sSecretProvider {
-	// k8sSecretProvider.getDSN calls getK8sProvider() internally; to keep this test hermetic we exercise the
-	// provider's logic via a lightweight wrapper.
-	return k8sSecretProvider{}
-}
-
 // newFakeClientsetWithSecret creates a fake Kubernetes clientset with a single Secret object for testing.
 func newFakeClientsetWithSecret(namespace, name string, data map[string][]byte, stringData map[string]string) *fake.Clientset {
 	secret := &corev1.Secret{

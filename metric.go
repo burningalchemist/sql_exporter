@@ -306,6 +306,7 @@ func (m timestampedMetric) Write(pb *dto.Metric) errors.WithContext {
 	return e
 }
 
+// NewMetricWithTimestamp returns a metric with the given timestamp. The timestamp is in milliseconds since epoch.
 func NewMetricWithTimestamp(t time.Time, m Metric) Metric {
 	return timestampedMetric{Metric: m, t: t}
 }

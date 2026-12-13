@@ -19,6 +19,7 @@ import (
 )
 
 var (
+	// SvcRegistry is a Prometheus registry for the exporter itself, used to register internal metrics like scrape_errors_total.
 	SvcRegistry        = prometheus.NewRegistry()
 	svcMetricLabels    = []string{"job", "target", "collector", "query"}
 	scrapeErrorsMetric *prometheus.CounterVec

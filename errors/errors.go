@@ -1,3 +1,4 @@
+// Package errors provides a WithContext error type that can be used to associate an error with a logging context string (e.g. `job="foo", instance="bar"`).
 package errors
 
 import (
