@@ -9,7 +9,7 @@ else has already encountered the same problem and there is a solution. If not, f
 
 ## Contributions
 
-Valuable contributions are always welcome! It can be in the form of bug reports, feature requests, code contributions,
+Valuable contributions are always welcome. It can be in the form of bug reports, feature requests, code contributions,
 advanced use cases, recipes, or just helping others in the community. If you would like to contribute, please check the
 following guidelines:
 
