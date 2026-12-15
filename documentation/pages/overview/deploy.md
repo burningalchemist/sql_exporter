@@ -30,3 +30,27 @@ By default we produce a binary with all the supported drivers with the following
 ```sh
 make build
 ```
+
+## Deployment patterns
+
+### Sidecar
+
+SQL Exporter may be deployed alongside the DB server it collects metrics from. If both the exporter and the DB server
+are on the same host, they will share the same failure domain: they will usually be either both up and running or both
+down.
+
+When the database is unreachable, `/metrics` responds with HTTP code `500 Internal Server Error`, causing Prometheus to
+record `up=0` for that scrape. Only metrics defined by collectors are exported on the `/metrics` endpoint.
+
+### Shared service
+
+Another way to deploy SQL Exporter is as a shared service, which collects metrics from multiple database servers. In
+this case, SQL Exporter is deployed as a separate service, and it connects to multiple database servers to collect
+metrics.
+
+This pattern allows for centralized monitoring of multiple databases, but it also introduces a single point of
+failure: if the SQL Exporter service goes down, metrics collection from all databases will be affected. So, it is
+important to ensure high availability and proper monitoring of the SQL Exporter service itself.
+
+SQL Exporter own process metrics are exported at `/sql_exporter_metrics`, that might come in handy to monitor the
+health of the exporter itself.

@@ -45,14 +45,6 @@ export default defineConfig({
                     ]
 
                 },
-                //                {
-                //                    text: 'Deployment', link: 'pages/deployment',
-                //                    items: [
-                //                        { text: 'Standalone', link: 'pages/deploy/standalone' },
-                //                        { text: 'Container', link: 'pages/deploy/container' },
-                //
-                //                    ]
-                //                },
                 {
                     text: 'Advanced',
                     items: [
@@ -69,14 +61,7 @@ export default defineConfig({
                     ]
                 },
                 // TODO: Add recipes section
-                // {
-                //     text: 'Recipes',
-                //     items: [
-                //         { text: 'Runtime API Examples', link: 'pages/recipes/api-examples' }
-                //     ]
-                // },
                 { text: 'Community', link: 'pages/community' },
-                //                { text: 'Glossary', link: 'pages/glossary' },
             ]
         },
 
