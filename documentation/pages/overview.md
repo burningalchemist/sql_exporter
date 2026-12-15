@@ -34,5 +34,3 @@ configurations are not easily reused without copy-pasting and editing across job
 This is a fork of the original solution created by [@free](https://github.com/free/sql_exporter) that was abandoned in
 2019. The development since has been taken over by [@burningalchemist](https://github.com/burningalchemist), who
 maintains and supports it in their free time.
-
-## 

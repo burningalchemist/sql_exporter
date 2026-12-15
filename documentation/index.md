@@ -11,7 +11,7 @@ hero:
       text: Documentation
       link: /pages/overview
     - theme: alt
-      text: Github
+      text: Source
       link: https://github.com/burningalchemist/sql_exporter
   image:
     src: /assets/logo.webp
