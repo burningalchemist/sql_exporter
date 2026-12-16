@@ -1,0 +1,1 @@
+import{it as e,n as t,rt as n,vt as r}from"./chunks/framework.BzlXlfM3.js";var i=JSON.parse(`{"title":"Reference","description":"","frontmatter":{},"headers":[],"relativePath":"pages/config.md","filePath":"pages/config.md"}`),a=t({name:`pages/config.md`},[[`render`,function(t,i,a,o,s,c){return r(),n(`div`,null,[...i[0]||=[e("",37)]])}]]);export{i as __pageData,a as default};

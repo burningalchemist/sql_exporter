@@ -1,0 +1,1 @@
+import{it as e,n as t,rt as n,vt as r}from"./chunks/framework.BzlXlfM3.js";var i=JSON.parse(`{"title":"Overview","description":"","frontmatter":{},"headers":[],"relativePath":"pages/overview.md","filePath":"pages/overview.md"}`),a=t({name:`pages/overview.md`},[[`render`,function(t,i,a,o,s,c){return r(),n(`div`,null,[...i[0]||=[e("",12)]])}]]);export{i as __pageData,a as default};
