@@ -34,7 +34,11 @@ jobs:
         uses: actions/checkout@v4
       - name: Prepare the 'all' set of drivers
         if: ${{ startsWith(github.event.pull_request.title || github.event.head_commit.message || '', 'chore(release):') }}
-        run: make drivers-all
+        run: | 
+          make drivers-all
+          # go-ora v3 tagged release is old
+          go get github.com/sijms/go-ora/v3@main
+          go mod tidy
       - name: Style
         run: make style
       - name: Vet
