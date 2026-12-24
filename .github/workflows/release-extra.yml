@@ -23,7 +23,11 @@ jobs:
         run: printf "version=%s" "$(yq '.go.version' .promu.yml)" >> $GITHUB_OUTPUT
 
       - name: Prepare the 'all' set of drivers
-        run: make drivers-all
+        run: | 
+          make drivers-all
+          # go-ora v3 tagged release is old
+          go get github.com/sijms/go-ora/v3@master
+          go mod tidy
 
       - name: Set up QEMU
         uses: docker/setup-qemu-action@v4
