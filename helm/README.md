@@ -1,6 +1,6 @@
 # sql-exporter
 
-![Version: 0.19.0](https://img.shields.io/badge/Version-0.19.0-informational?style=flat-square) ![Type: application](https://img.shields.io/badge/Type-application-informational?style=flat-square) ![AppVersion: 0.25.0](https://img.shields.io/badge/AppVersion-0.25.0-informational?style=flat-square)
+![Version: 0.19.1](https://img.shields.io/badge/Version-0.19.1-informational?style=flat-square) ![Type: application](https://img.shields.io/badge/Type-application-informational?style=flat-square) ![AppVersion: 0.25.1](https://img.shields.io/badge/AppVersion-0.25.1-informational?style=flat-square)
 
 Database-agnostic SQL exporter for Prometheus
 
@@ -115,6 +115,7 @@ See the [examples directory](../examples/) for complete configuration examples: 
 | webConfig.basicAuth.initFromSecret.secretName | string | `""` | Secret name containing plaintext password |
 | webConfig.basicAuth.username | string | `"prometheus"` | Username to protect /metrics |
 | webConfig.basicAuth.users | object | `{}` | Map of username: bcryptHash (when not using initFromSecret) |
+| webConfig.enabled | bool | `false` | Enable passing --web.config.file and mounting a generated web-config |
 | webConfig.template | string | `""` | Template for web-config content (Exporter Toolkit format). Set to empty string to use default template (defined in _helpers.tpl) Default: TLS 1.3 with AES-GCM cipher suites, uses cert from webConfig.tls.secretName You can override with your own YAML string here if needed |
 | webConfig.tls | object | `{"certFile":"tls.crt","certKey":"tls.crt","keyFile":"tls.key","keyKey":"tls.key","secretName":""}` | TLS configuration for web-config |
 | webConfig.tls.certFile | string | `"tls.crt"` | Filename to project the certificate into the container |
