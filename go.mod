@@ -22,7 +22,7 @@ require (
 	github.com/prometheus/common v0.74.0
 	github.com/prometheus/exporter-toolkit v0.21.0
 	github.com/sethvargo/go-envconfig v1.4.3
-	github.com/xo/dburl v0.43.0
+	github.com/xo/dburl v0.61.0
 	go.yaml.in/yaml/v3 v3.0.6
 	golang.org/x/sync v0.25.0
 	k8s.io/api v0.37.3
