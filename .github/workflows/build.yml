@@ -37,7 +37,7 @@ jobs:
         run: | 
           make drivers-all
           # go-ora v3 tagged release is old
-          go get github.com/sijms/go-ora/v3@main
+          go get github.com/sijms/go-ora/v3@master
           go mod tidy
       - name: Style
         run: make style
