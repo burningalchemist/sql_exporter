@@ -155,6 +155,13 @@ deploymentStrategy: {}
 minReadySeconds: ""
 # -- Pod termination grace period in seconds (pod spec.terminationGracePeriodSeconds)
 terminationGracePeriodSeconds: ""
+podDisruptionBudget:
+  # -- Create a PodDisruptionBudget
+  enabled: false
+  # -- Minimum number or percentage of available pods, takes precedence over maxUnavailable
+  minAvailable: ""
+  # -- Maximum number or percentage of unavailable pods
+  maxUnavailable: 1
 # -- Pod labels
 podLabels: {}
 # -- Pod annotations
