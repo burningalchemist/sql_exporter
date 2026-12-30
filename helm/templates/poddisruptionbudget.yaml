@@ -6,13 +6,22 @@ metadata:
   name: {{ include "sql-exporter.fullname" . }}
   labels:
     {{- include "sql-exporter.labels" . | nindent 4 }}
+    {{- with .Values.podDisruptionBudget.labels }}
+      {{- toYaml . | nindent 4 }}
+    {{- end }}
   annotations:
     {{- include "sql-exporter.annotations" . | nindent 4 }}
+    {{- with .Values.podDisruptionBudget.annotations }}
+      {{- toYaml . | nindent 4 }}
+    {{- end }}
 spec:
   {{- if not (or (kindIs "invalid" $minAvailable) (eq (toString $minAvailable) "")) }}
   minAvailable: {{ $minAvailable }}
   {{- else }}
   maxUnavailable: {{ .Values.podDisruptionBudget.maxUnavailable }}
+  {{- end }}
+  {{- with .Values.podDisruptionBudget.unhealthyPodEvictionPolicy }}
+  unhealthyPodEvictionPolicy: {{ . }}
   {{- end }}
   selector:
     matchLabels:

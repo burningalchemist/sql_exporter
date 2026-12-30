@@ -158,10 +158,16 @@ terminationGracePeriodSeconds: ""
 podDisruptionBudget:
   # -- Create a PodDisruptionBudget
   enabled: false
+  # -- PodDisruptionBudget labels
+  labels: {}
+  # -- PodDisruptionBudget annotations
+  annotations: {}
   # -- Minimum number or percentage of available pods, takes precedence over maxUnavailable
   minAvailable: ""
   # -- Maximum number or percentage of unavailable pods
   maxUnavailable: 1
+  # -- Eviction policy for unhealthy pods, IfHealthyBudget or AlwaysAllow (Kubernetes default if unset)
+  unhealthyPodEvictionPolicy: ""
 # -- Pod labels
 podLabels: {}
 # -- Pod annotations

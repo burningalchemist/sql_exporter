@@ -91,9 +91,12 @@ See the [examples directory](../examples/) for complete configuration examples: 
 | minReadySeconds | string | `""` | Minimum number of seconds for which a newly created pod should be ready, without any of its containers crashing, to be considered available (Deployment spec.minReadySeconds) |
 | nameOverride | string | `""` | Provide a name in place of `sql-exporter` |
 | podAnnotations | object | `{}` | Pod annotations |
+| podDisruptionBudget.annotations | object | `{}` | PodDisruptionBudget annotations |
 | podDisruptionBudget.enabled | bool | `false` | Create a PodDisruptionBudget |
+| podDisruptionBudget.labels | object | `{}` | PodDisruptionBudget labels |
 | podDisruptionBudget.maxUnavailable | int | `1` | Maximum number or percentage of unavailable pods |
 | podDisruptionBudget.minAvailable | string | `""` | Minimum number or percentage of available pods, takes precedence over maxUnavailable |
+| podDisruptionBudget.unhealthyPodEvictionPolicy | string | `""` | Eviction policy for unhealthy pods, IfHealthyBudget or AlwaysAllow (Kubernetes default if unset) |
 | podLabels | object | `{}` | Pod labels |
 | podSecurityContext | object | `{}` | Pod security context |
 | reloadEnabled | bool | `false` | Enable reload collector data handler (endpoint /reload) |
