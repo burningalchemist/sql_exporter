@@ -46,3 +46,45 @@ configuration, as these databases do not support prepared statements.
 
 In case, you connect to a data warehouse (e.g. Snowflake) you don't want to keep online all the time (due to the extra
 cost), you might want to disable `ping` by setting `enable_ping: false`.
+
+Since `v0.25.0`, the Snowflake driver is only included in the `-extra` container image, so make sure to use the
+respective tag (e.g. `0.25.1-extra`). The Helm chart uses the default image unless `image.tag` is set.
+
+Snowflake returns unquoted identifiers in upper case, while `sql_exporter` matches column names case-sensitively. Quote
+the column aliases, otherwise the query fails with `Missing values for the requested columns`:
+
+```yaml
+metrics:
+  - metric_name: snowflake_warehouse_credits_used
+    type: gauge
+    help: "Credits used per warehouse for the last 24 hours."
+    key_labels: [warehouse_name]
+    values: [credits_used]
+    query: |
+      SELECT WAREHOUSE_NAME AS "warehouse_name", SUM(CREDITS_USED) AS "credits_used"
+      FROM SNOWFLAKE.ACCOUNT_USAGE.WAREHOUSE_METERING_HISTORY
+      WHERE START_TIME >= DATEADD(hour, -24, CURRENT_TIMESTAMP())
+      GROUP BY WAREHOUSE_NAME
+```
+
+If queries run rarely (e.g. `min_interval: 6h`), the session may expire while the connection stays idle in the pool, and
+the next queries fail with `390114: Authentication token has expired`. Set `max_connection_lifetime` in the `global`
+section to a value shorter than the [session idle timeout](https://docs.snowflake.com/en/user-guide/session-policies)
+(four hours by default), so that an old connection is replaced with a new one:
+
+```yaml
+global:
+  max_connection_lifetime: 1h
+```
+
+For key-pair authentication, pass the private key in the connection string:
+
+```text
+snowflake://user@org-account/db/schema?warehouse=wh&role=role&authenticator=snowflake_jwt&privateKey=${PRIVATE_KEY}
+```
+
+The driver expects an unencrypted PKCS#8 key in DER format, encoded as URL-safe base64 with the padding (`=`) preserved:
+
+```sh
+openssl pkcs8 -topk8 -nocrypt -in rsa_key.pem -outform der | openssl base64 -A | tr '+/' '-_'
+```
