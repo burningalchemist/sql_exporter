@@ -171,6 +171,14 @@ podSecurityContext: {}
 affinity: {}
 # -- Tolerations for pod assignment
 tolerations: []
+# -- Topology spread constraints for pod assignment
+topologySpreadConstraints: []
+  # - maxSkew: 1
+  #   topologyKey: topology.kubernetes.io/zone
+  #   whenUnsatisfiable: ScheduleAnyway
+  #   labelSelector:
+  #     matchLabels:
+  #       app.kubernetes.io/name: sql-exporter
 # @ignored
 securityContext: {}
 # Prometheus Operator values
