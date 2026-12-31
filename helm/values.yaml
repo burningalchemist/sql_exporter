@@ -6,6 +6,8 @@ fullnameOverride: ""
 commonLabels: {}
 # -- Common annotations to add to all the deployed resources
 commonAnnotations: {}
+# -- Number of replicas
+replicaCount: 1
 image:
   # -- Image repository
   repository: burningalchemist/sql_exporter
@@ -180,6 +182,8 @@ podSecurityContext: {}
   # readOnlyRootFilesystem: true
   # runAsNonRoot: true
   # runAsUser: 1000
+# -- Node labels for pod assignment
+nodeSelector: {}
 # -- Affinity rules for pod assignment
 affinity: {}
 # -- Tolerations for pod assignment
