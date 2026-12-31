@@ -6,7 +6,7 @@
   "definitions": {
     "stringMap": {
       "type": "object",
-      "additionalProperties": { "type": "string" }
+      "additionalProperties": { "type": ["string", "null"] }
     },
     "objectList": {
       "type": "array",
@@ -143,7 +143,7 @@
     "podAnnotations": { "$ref": "#/definitions/stringMap" },
     "podSecurityContext": { "type": "object" },
     "securityContext": { "type": "object" },
-    "nodeSelector": { "type": "object" },
+    "nodeSelector": { "$ref": "#/definitions/stringMap" },
     "affinity": { "type": "object" },
     "tolerations": { "$ref": "#/definitions/objectList" },
     "topologySpreadConstraints": { "$ref": "#/definitions/objectList" },
@@ -210,8 +210,9 @@
     },
     "createConfig": { "type": "boolean" },
     "logLevel": {
+      "description": "One of debug, info, warn or error, in any letter case.",
       "type": "string",
-      "enum": ["", "debug", "info", "warn", "error"]
+      "pattern": "^([Dd][Ee][Bb][Uu][Gg]|[Ii][Nn][Ff][Oo]|[Ww][Aa][Rr][Nn]|[Ee][Rr][Rr][Oo][Rr])?$"
     },
     "logFormat": {
       "type": "string",
