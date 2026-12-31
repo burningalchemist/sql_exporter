@@ -1,0 +1,300 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "sql-exporter Helm chart values",
+  "type": "object",
+  "additionalProperties": false,
+  "definitions": {
+    "stringMap": {
+      "type": "object",
+      "additionalProperties": { "type": "string" }
+    },
+    "objectList": {
+      "type": "array",
+      "items": { "type": "object" }
+    },
+    "objectListOrEmptyMap": {
+      "description": "A list. An empty map is accepted because it is the default in values.yaml.",
+      "type": ["array", "object"],
+      "items": { "type": "object" },
+      "maxProperties": 0
+    },
+    "optionalSeconds": {
+      "type": ["integer", "string"],
+      "minimum": 0,
+      "pattern": "^[0-9]*$"
+    },
+    "integerOrPercentage": {
+      "type": ["integer", "string"],
+      "minimum": 0,
+      "pattern": "^([0-9]+%?)?$"
+    },
+    "imagePullPolicy": {
+      "type": "string",
+      "enum": ["", "Always", "IfNotPresent", "Never"]
+    }
+  },
+  "properties": {
+    "global": {
+      "description": "Global values passed down by a parent chart.",
+      "type": "object"
+    },
+    "enabled": {
+      "description": "Not used by this chart. Accepted so that a parent chart can use it as a dependency condition.",
+      "type": "boolean"
+    },
+    "nameOverride": { "type": "string" },
+    "fullnameOverride": { "type": "string" },
+    "commonLabels": { "$ref": "#/definitions/stringMap" },
+    "commonAnnotations": { "$ref": "#/definitions/stringMap" },
+    "replicaCount": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "image": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "repository": { "type": "string" },
+        "pullPolicy": { "$ref": "#/definitions/imagePullPolicy" },
+        "tag": { "type": "string" }
+      }
+    },
+    "imagePullSecrets": { "$ref": "#/definitions/objectList" },
+    "service": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "type": "string",
+          "enum": ["ClusterIP", "NodePort", "LoadBalancer"]
+        },
+        "port": {
+          "type": ["integer", "null"],
+          "minimum": 1,
+          "maximum": 65535
+        },
+        "labels": { "$ref": "#/definitions/stringMap" },
+        "annotations": { "$ref": "#/definitions/stringMap" }
+      }
+    },
+    "ingress": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "enabled": { "type": "boolean" },
+        "labels": { "$ref": "#/definitions/stringMap" },
+        "annotations": { "$ref": "#/definitions/stringMap" },
+        "ingressClassName": { "type": "string" },
+        "host": { "type": "string" },
+        "path": { "type": "string" },
+        "tls": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "enabled": { "type": "boolean" },
+            "secretName": { "type": "string" },
+            "crt": { "type": "string" },
+            "key": { "type": "string" }
+          }
+        }
+      }
+    },
+    "extraContainers": { "$ref": "#/definitions/objectListOrEmptyMap" },
+    "initContainers": { "$ref": "#/definitions/objectListOrEmptyMap" },
+    "extraManifests": { "$ref": "#/definitions/objectList" },
+    "serviceAccount": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "create": { "type": "boolean" },
+        "name": { "type": ["string", "null"] },
+        "labels": { "$ref": "#/definitions/stringMap" },
+        "annotations": { "$ref": "#/definitions/stringMap" },
+        "automountServiceAccountToken": { "type": ["boolean", "null"] }
+      }
+    },
+    "overrideLivenessProbe": { "type": ["boolean", "null"] },
+    "livenessProbe": { "type": ["object", "null"] },
+    "overrideReadinessProbe": { "type": ["boolean", "null"] },
+    "readinessProbe": { "type": ["object", "null"] },
+    "resources": { "type": "object" },
+    "resizePolicy": { "$ref": "#/definitions/objectList" },
+    "lifecycle": { "type": "object" },
+    "dnsConfig": { "type": "object" },
+    "deploymentStrategy": { "type": "object" },
+    "minReadySeconds": { "$ref": "#/definitions/optionalSeconds" },
+    "terminationGracePeriodSeconds": { "$ref": "#/definitions/optionalSeconds" },
+    "podDisruptionBudget": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "enabled": { "type": "boolean" },
+        "labels": { "$ref": "#/definitions/stringMap" },
+        "annotations": { "$ref": "#/definitions/stringMap" },
+        "minAvailable": { "$ref": "#/definitions/integerOrPercentage" },
+        "maxUnavailable": { "$ref": "#/definitions/integerOrPercentage" },
+        "unhealthyPodEvictionPolicy": {
+          "type": "string",
+          "enum": ["", "IfHealthyBudget", "AlwaysAllow"]
+        }
+      }
+    },
+    "podLabels": { "$ref": "#/definitions/stringMap" },
+    "podAnnotations": { "$ref": "#/definitions/stringMap" },
+    "podSecurityContext": { "type": "object" },
+    "securityContext": { "type": "object" },
+    "nodeSelector": { "type": "object" },
+    "affinity": { "type": "object" },
+    "tolerations": { "$ref": "#/definitions/objectList" },
+    "topologySpreadConstraints": { "$ref": "#/definitions/objectList" },
+    "serviceMonitor": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "enabled": { "type": "boolean" },
+        "interval": { "type": "string" },
+        "path": { "type": "string" },
+        "scrapeTimeout": { "type": ["string", "null"] },
+        "metricRelabelings": { "$ref": "#/definitions/objectListOrEmptyMap" },
+        "relabelings": { "$ref": "#/definitions/objectListOrEmptyMap" },
+        "namespace": { "type": ["string", "null"] },
+        "selector": {
+          "type": "object",
+          "additionalProperties": { "type": ["string", "number", "boolean"] }
+        }
+      }
+    },
+    "env": {
+      "type": ["object", "null"],
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "anyOf": [
+          { "required": ["value"] },
+          { "required": ["from"] }
+        ],
+        "properties": {
+          "value": { "type": "string" },
+          "from": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["kind", "name", "key"],
+            "properties": {
+              "kind": {
+                "type": "string",
+                "enum": ["Secret", "ConfigMap"]
+              },
+              "name": { "type": "string" },
+              "key": { "type": "string" }
+            }
+          }
+        }
+      }
+    },
+    "envFrom": {
+      "type": ["array", "null"],
+      "items": { "type": "object" }
+    },
+    "extraVolumes": {
+      "type": ["array", "null"],
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["name", "volume", "mount"],
+        "properties": {
+          "name": { "type": "string" },
+          "volume": { "type": "object" },
+          "mount": { "type": "object" }
+        }
+      }
+    },
+    "createConfig": { "type": "boolean" },
+    "logLevel": {
+      "type": "string",
+      "enum": ["", "debug", "info", "warn", "error"]
+    },
+    "logFormat": {
+      "type": "string",
+      "enum": ["", "logfmt", "json"]
+    },
+    "webConfig": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "enabled": { "type": "boolean" },
+        "template": { "type": "string" },
+        "tls": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "secretName": { "type": "string" },
+            "certKey": { "type": "string" },
+            "keyKey": { "type": "string" },
+            "certFile": { "type": "string" },
+            "keyFile": { "type": "string" }
+          }
+        },
+        "basicAuth": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "enabled": { "type": "boolean" },
+            "username": { "type": "string" },
+            "bcryptCost": { "type": "integer" },
+            "users": { "$ref": "#/definitions/stringMap" },
+            "initFromSecret": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "enabled": { "type": "boolean" },
+                "secretName": { "type": "string" },
+                "secretKey": { "type": "string" },
+                "image": { "type": "string" },
+                "imagePullPolicy": { "$ref": "#/definitions/imagePullPolicy" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "reloadEnabled": { "type": "boolean" },
+    "config": {
+      "description": "SQL Exporter configuration as a map or a YAML template string. SQL Exporter validates its content at startup.",
+      "type": ["object", "string", "null"]
+    },
+    "collectorFiles": {
+      "description": "Collector files by file name, each one a map or a YAML template string.",
+      "type": ["object", "null"],
+      "additionalProperties": { "type": ["object", "string"] }
+    },
+    "tests": {
+      "description": "Settings of the chart tests run by helm test.",
+      "type": ["object", "null"],
+      "additionalProperties": false,
+      "properties": {
+        "metricsEndpoint": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "enabled": { "type": "boolean" }
+          }
+        },
+        "serviceMonitor": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "enabled": { "type": "boolean" },
+            "prom": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "service": { "type": "string" },
+                "namespace": { "type": "string" }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
