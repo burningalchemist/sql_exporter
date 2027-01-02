@@ -5,16 +5,19 @@ on:
       - master
     paths:
       - "helm/**"
-      - ".github/workflows/helm-workflow.yml"
+      - "examples/*/values-example.yaml"
+      - ".github/workflows/helm-workflow.yaml"
   pull_request:
     branches:
       - master
     paths:
       - "helm/**"
-      - ".github/workflows/helm-workflow.yml"
+      - "examples/*/values-example.yaml"
+      - ".github/workflows/helm-workflow.yaml"
 
 env:
   HELM_VERSION: 4.3.2
+  HELM_DOCS_VERSION: 1.16.1
   PYTHON_VERSION: 3.15
   TARGET_BRANCH: chart-testing-target-branch
   TARGET_REMOTE: test
@@ -32,6 +35,42 @@ jobs:
         uses: azure/setup-helm@v4
         with:
           version: "v${{ env.HELM_VERSION }}"
+      - name: Render the chart with valid values
+        run: |
+          helm template sql-exporter ./helm > /dev/null
+          for values in examples/*/values-example.yaml; do
+            echo "Rendering with ${values}"
+            helm template sql-exporter ./helm --values "${values}" > /dev/null
+          done
+      - name: Check that the schema rejects invalid values
+        run: |
+          expect_rejected() {
+            local value="$1" expected="$2" output
+            if output=$(helm template sql-exporter ./helm --set "${value}" 2>&1 > /dev/null); then
+              echo "::error::${value} was accepted"
+              return 1
+            fi
+            if ! grep -qF -- "${expected}" <<< "${output}"; then
+              echo "::error::${value} failed for another reason: ${output}"
+              return 1
+            fi
+            echo "Rejected as expected: ${value}"
+          }
+          expect_rejected "replicaCounts=2" "additional properties 'replicaCounts' not allowed"
+          expect_rejected "serviceMonitor.scrapeTimout=30s" "additional properties 'scrapeTimout' not allowed"
+          expect_rejected "webConfig.tls.secretNam=a" "additional properties 'secretNam' not allowed"
+          expect_rejected "replicaCount=two" "at '/replicaCount': got string, want integer"
+          expect_rejected "tolerations=abc" "at '/tolerations': got string, want array"
+          expect_rejected "image.pullPolicy=Sometimes" "at '/image/pullPolicy': value must be one of"
+      - name: Check that the chart README is up to date
+        run: |
+          go install "github.com/norwoodj/helm-docs/cmd/helm-docs@v${HELM_DOCS_VERSION}"
+          cd helm
+          "$(go env GOPATH)/bin/helm-docs" --template-files=./README.md.gotmpl
+          if ! git diff --exit-code -- README.md; then
+            echo "::error::helm/README.md is outdated, regenerate it with helm-docs v${HELM_DOCS_VERSION}"
+            exit 1
+          fi
       - uses: actions/setup-python@v5
         with:
           python-version: ${{ env.PYTHON_VERSION }}
